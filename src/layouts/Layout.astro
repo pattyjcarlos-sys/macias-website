@@ -1,0 +1,97 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = 'Macias Distributors — Amazon FBA wholesale distribution. We help brands grow on Amazon with data-driven inventory management and marketplace expertise.' } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title} | Macias Distributors</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body class="bg-white text-gray-900 font-['Inter',sans-serif] antialiased">
+    <nav class="fixed top-0 w-full bg-white/90 backdrop-blur-sm border-b border-gray-100 z-50">
+      <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+        <a href="/" class="text-xl font-bold text-gray-900 tracking-tight">
+          Macias<span class="text-blue-600">.</span>
+        </a>
+        <div class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-600">
+          <a href="/#services" class="hover:text-gray-900 transition-colors">Services</a>
+          <a href="/#about" class="hover:text-gray-900 transition-colors">About</a>
+          <a href="/brands" class="hover:text-gray-900 transition-colors">For Brands</a>
+          <a href="/contact" class="hover:text-gray-900 transition-colors">Contact</a>
+        </div>
+        <a href="/brands" class="hidden md:inline-flex px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-lg hover:bg-blue-700 transition-colors">
+          Partner With Us
+        </a>
+        <!-- Mobile menu button -->
+        <button id="mobile-menu-btn" class="md:hidden p-2 text-gray-600" aria-label="Menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+      <!-- Mobile menu -->
+      <div id="mobile-menu" class="hidden md:hidden border-t border-gray-100 bg-white px-6 py-4 space-y-3">
+        <a href="/#services" class="block text-sm font-medium text-gray-600 hover:text-gray-900">Services</a>
+        <a href="/#about" class="block text-sm font-medium text-gray-600 hover:text-gray-900">About</a>
+        <a href="/brands" class="block text-sm font-medium text-gray-600 hover:text-gray-900">For Brands</a>
+        <a href="/contact" class="block text-sm font-medium text-gray-600 hover:text-gray-900">Contact</a>
+        <a href="/brands" class="block px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-lg text-center">Partner With Us</a>
+      </div>
+    </nav>
+
+    <main class="pt-16">
+      <slot />
+    </main>
+
+    <footer class="bg-gray-50 border-t border-gray-100 mt-24">
+      <div class="max-w-6xl mx-auto px-6 py-12">
+        <div class="grid md:grid-cols-3 gap-8">
+          <div>
+            <div class="text-lg font-bold text-gray-900 mb-3">Macias Distributors</div>
+            <p class="text-sm text-gray-500 leading-relaxed">
+              Nevada-based Amazon FBA wholesale distributor. Data-driven inventory management and marketplace expertise.
+            </p>
+          </div>
+          <div>
+            <div class="text-sm font-semibold text-gray-900 mb-3">Quick Links</div>
+            <div class="space-y-2 text-sm text-gray-500">
+              <a href="/#services" class="block hover:text-gray-900 transition-colors">Services</a>
+              <a href="/brands" class="block hover:text-gray-900 transition-colors">For Brands</a>
+              <a href="/contact" class="block hover:text-gray-900 transition-colors">Contact</a>
+            </div>
+          </div>
+          <div>
+            <div class="text-sm font-semibold text-gray-900 mb-3">Contact</div>
+            <div class="space-y-2 text-sm text-gray-500">
+              <p>Macias Distributors LLC</p>
+              <p>Nevada, United States</p>
+            </div>
+          </div>
+        </div>
+        <div class="border-t border-gray-200 mt-8 pt-8 text-center text-xs text-gray-400">
+          &copy; {new Date().getFullYear()} Macias Distributors LLC. All rights reserved.
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const btn = document.getElementById('mobile-menu-btn');
+      const menu = document.getElementById('mobile-menu');
+      btn?.addEventListener('click', () => menu?.classList.toggle('hidden'));
+    </script>
+  </body>
+</html>
